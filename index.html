@@ -1,355 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Madhav Mohan — AI / GenAI / LLM Platform Engineer</title>
-<meta name="description" content="AI/GenAI/LLM Platform Engineer building production LLM infrastructure — self-hosted inference, event-driven RAG, and multi-agent systems at scale." />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhav Mohan — AI Platform Engineer</title>
+<meta name="description" content="Madhav Mohan — AI Platform Engineer building production GenAI, LLM infrastructure, RAG and agentic systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-  :root{
-    --bg:        #0E1E33;
-    --bg-alt:    #10263F;
-    --panel:     #16304F;
-    --line:      #3A5A78;
-    --line-dim:  rgba(127,168,201,0.18);
-    --text:      #EAF1F8;
-    --text-dim:  #93A9C2;
-    --amber:     #E0983F;
-    --amber-dim: rgba(224,152,63,0.14);
-    --teal:      #55B99A;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',sans-serif;
-    background-image:
-      linear-gradient(var(--line-dim) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line-dim) 1px, transparent 1px);
-    background-size:44px 44px;
-  }
-  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
-  .mono{font-family:'JetBrains Mono',monospace;}
-  .corner{position:relative;}
-  .corner::before,.corner::after{
-    content:'';position:absolute;width:14px;height:14px;
-    border-color:var(--amber);opacity:.85;
-  }
-  .corner::before{top:-1px;left:-1px;border-top:2px solid;border-left:2px solid;}
-  .corner::after{bottom:-1px;right:-1px;border-bottom:2px solid;border-right:2px solid;}
-  .panel{background:var(--panel);border:1px solid var(--line);}
-  .eyebrow{
-    font-family:'JetBrains Mono',monospace;
-    letter-spacing:.12em;text-transform:uppercase;
-    color:var(--amber);font-size:.72rem;
-  }
-  .btn-primary{
-    background:var(--amber);color:#14233B;font-weight:600;
-    padding:.7rem 1.4rem;border-radius:2px;transition:opacity .15s;
-    display:inline-block;
-  }
-  .btn-primary:hover{opacity:.88;}
-  .btn-ghost{
-    border:1px solid var(--line);color:var(--text);
-    padding:.7rem 1.4rem;border-radius:2px;transition:border-color .15s;
-    display:inline-block;
-  }
-  .btn-ghost:hover{border-color:var(--amber);}
-  a.navlink{color:var(--text-dim);transition:color .15s;}
-  a.navlink:hover{color:var(--amber);}
-  .tag{
-    font-family:'JetBrains Mono',monospace;font-size:.68rem;
-    color:var(--text-dim);border:1px solid var(--line);
-    padding:.15rem .5rem;border-radius:2px;
-  }
-  ::selection{background:var(--amber);color:#14233B;}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+:root{
+  --bg:#080b10; --surface:#0e131b; --surface2:#111923; --border:#202b38;
+  --text:#edf3f8; --muted:#8998a8; --accent:#7dd3fc; --accent2:#a7f3d0;
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"DM Sans",sans-serif;line-height:1.65;
+  background-image:radial-gradient(circle at 80% 0%,rgba(125,211,252,.08),transparent 30%);
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(var(--max),calc(100% - 40px));margin:auto}
+.mono{font-family:"JetBrains Mono",monospace}
+nav{
+  position:sticky;top:0;z-index:50;background:rgba(8,11,16,.78);
+  backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)
+}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700;letter-spacing:-.02em}
+.navlinks{display:flex;gap:28px;color:var(--muted);font-size:13px}
+.navlinks a:hover{color:var(--accent)}
+.hero{padding:110px 0 70px;position:relative}
+.kicker{font:500 12px "JetBrains Mono";color:var(--accent);letter-spacing:.13em;text-transform:uppercase}
+h1{
+  font-size:clamp(48px,7vw,82px);line-height:1.02;letter-spacing:-.055em;
+  max-width:900px;margin:20px 0 25px
+}
+.hero h1 span{color:var(--accent)}
+.lead{font-size:20px;color:var(--muted);max-width:760px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{padding:11px 18px;border:1px solid var(--border);border-radius:8px;font-weight:600;font-size:14px}
+.btn.primary{background:var(--text);color:#080b10;border-color:var(--text)}
+.btn:hover{transform:translateY(-2px);transition:.18s}
+.metrics{
+  margin-top:65px;display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)
+}
+.metric{padding:23px;border-right:1px solid var(--border)}
+.metric:last-child{border:0}
+.metric strong{display:block;font:600 25px "JetBrains Mono";color:var(--accent)}
+.metric small{color:var(--muted);font-size:12px}
+section{padding:95px 0;border-top:1px solid rgba(255,255,255,.06)}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:35px}
+.section-num{font:500 11px "JetBrains Mono";color:var(--accent);text-transform:uppercase;letter-spacing:.12em}
+h2{font-size:34px;line-height:1.1;letter-spacing:-.04em;margin:7px 0 0}
+.section-note{color:var(--muted);max-width:510px;font-size:14px}
+.about{display:grid;grid-template-columns:1fr 1.6fr;gap:80px}
+.about p{color:var(--muted);font-size:16px;margin-top:0}
+.about strong{color:var(--text)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{
+  background:linear-gradient(145deg,var(--surface2),var(--surface));
+  border:1px solid var(--border);border-radius:14px;padding:27px;
+  min-height:285px;display:flex;flex-direction:column;justify-content:space-between;
+  transition:.2s
+}
+.card:hover{border-color:#405363;transform:translateY(-3px)}
+.project-type{font:500 11px "JetBrains Mono";color:var(--accent2);letter-spacing:.08em;text-transform:uppercase}
+.card h3{font-size:21px;margin:12px 0 8px;letter-spacing:-.025em}
+.card p{color:var(--muted);font-size:14px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.tag{font:500 10px "JetBrains Mono";padding:4px 8px;border:1px solid var(--border);border-radius:5px;color:#aebdca}
+.repo{display:inline-block;margin-top:20px;color:var(--accent);font:500 12px "JetBrains Mono"}
+.timeline{position:relative;border-left:1px solid var(--border);margin-left:8px}
+.role{position:relative;padding:0 0 40px 32px}
+.role:last-child{padding-bottom:0}
+.role:before{
+  content:"";position:absolute;left:-5px;top:5px;width:9px;height:9px;
+  background:var(--bg);border:1px solid var(--accent);border-radius:50%
+}
+.role-meta{font:500 11px "JetBrains Mono";color:var(--accent);margin-bottom:5px}
+.role h3{font-size:18px;margin:0}
+.role-company{color:var(--muted);font-weight:400}
+.role p{color:var(--muted);font-size:14px;max-width:800px;margin:7px 0 0}
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stack-item{padding:20px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.stack-item h4{margin:0 0 9px;font-size:13px;color:var(--accent)}
+.stack-item p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.contact-box{
+  text-align:center;padding:65px 30px;border:1px solid var(--border);border-radius:16px;
+  background:radial-gradient(circle at 50% 0%,rgba(125,211,252,.08),transparent 55%),var(--surface)
+}
+.contact-box h2{font-size:42px}
+.contact-box p{color:var(--muted);max-width:600px;margin:15px auto 28px}
+footer{padding:28px 0;color:#657382;font:11px "JetBrains Mono";border-top:1px solid rgba(255,255,255,.06)}
+.fade{opacity:0;transform:translateY(14px);transition:.6s ease}
+.fade.show{opacity:1;transform:none}
+@media(max-width:850px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .metric:nth-child(2){border-right:0}
+  .metric:nth-child(-n+2){border-bottom:1px solid var(--border)}
+  .about{grid-template-columns:1fr;gap:20px}
+  .stack{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .container{width:min(var(--max),calc(100% - 28px))}
+  .navlinks{display:none}
+  .hero{padding-top:75px}
+  .lead{font-size:17px}
+  .metrics,.projects,.stack{grid-template-columns:1fr}
+  .metric{border-right:0;border-bottom:1px solid var(--border)!important}
+  .metric:last-child{border-bottom:0!important}
+  section{padding:70px 0}
+  .section-head{display:block}
+  .section-note{margin-top:12px}
+}
 </style>
 </head>
-<body class="antialiased">
 
-<!-- NAV -->
-<header class="sticky top-0 z-50" style="background:rgba(14,30,51,0.88);backdrop-filter:blur(6px);border-bottom:1px solid var(--line-dim);">
-  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-    <a href="#top" class="display font-semibold text-lg tracking-tight">Madhav Mohan</a>
-    <nav class="flex items-center gap-3 sm:gap-8 text-xs sm:text-sm mono overflow-x-auto">
-      <a href="#about" class="navlink">about</a>
-      <a href="#projects" class="navlink">projects</a>
-      <a href="#experience" class="navlink">experience</a>
-      <a href="#skills" class="navlink">skills</a>
-      <a href="#contact" class="navlink">contact</a>
-    </nav>
-  </div>
-</header>
-
-<!-- HERO -->
-<section id="top" class="max-w-6xl mx-auto px-6 pt-16 pb-20">
-  <p class="eyebrow mb-4">AI &middot; GenAI &middot; LLM &middot; AI Platform Engineer</p>
-  <h1 class="display text-4xl sm:text-5xl font-bold leading-tight max-w-3xl">
-    I build the infrastructure that takes GenAI systems from notebooks to production.
-  </h1>
-  <p class="mt-6 text-lg max-w-2xl" style="color:var(--text-dim)">
-    3.5+ years shipping self-hosted LLM inference, event-driven RAG pipelines, and multi-agent
-    orchestration &mdash; at a scale of 12M+ users. MSc, University College Dublin.
-    Netherlands HSM-visa eligible.
-  </p>
-  <div class="mt-8 flex flex-wrap gap-4">
-    <a href="#projects" class="btn-primary">View Projects</a>
-    <a href="#contact" class="btn-ghost">Get in Touch</a>
-    <a href="MadhavMohan_CV.pdf" class="btn-ghost mono text-sm">&darr; Resume</a>
-  </div>
-
-  <!-- status panel -->
-  <div class="mt-14 corner panel p-5 sm:p-6">
-    <p class="eyebrow mb-4">// production metrics — verified</p>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
-      <div>
-        <p class="mono text-2xl sm:text-3xl font-semibold" style="color:var(--amber)">&lt;15ms</p>
-        <p class="text-xs mt-1" style="color:var(--text-dim)">P99 latency &middot; 12M+ users</p>
-      </div>
-      <div>
-        <p class="mono text-2xl sm:text-3xl font-semibold" style="color:var(--amber)">$3K/mo</p>
-        <p class="text-xs mt-1" style="color:var(--text-dim)">vendor cost eliminated</p>
-      </div>
-      <div>
-        <p class="mono text-2xl sm:text-3xl font-semibold" style="color:var(--amber)">65%&rarr;98%</p>
-        <p class="text-xs mt-1" style="color:var(--text-dim)">JSON schema compliance</p>
-      </div>
-      <div>
-        <p class="mono text-2xl sm:text-3xl font-semibold" style="color:var(--amber)">5hr&rarr;2min</p>
-        <p class="text-xs mt-1" style="color:var(--text-dim)">environment provisioning</p>
-      </div>
+<body>
+<nav>
+  <div class="container nav">
+    <a class="brand" href="#top">Madhav Mohan</a>
+    <div class="navlinks">
+      <a href="#work">work</a><a href="#experience">experience</a><a href="#stack">stack</a><a href="#contact">contact</a>
     </div>
   </div>
-</section>
+</nav>
 
-<!-- ABOUT -->
-<section id="about" class="max-w-6xl mx-auto px-6 py-16 border-t" style="border-color:var(--line-dim)">
-  <div class="grid sm:grid-cols-3 gap-10">
-    <div>
-      <p class="eyebrow mb-3">01 &middot; about</p>
-      <h2 class="display text-2xl font-semibold">Background</h2>
-    </div>
-    <div class="sm:col-span-2 space-y-4" style="color:var(--text-dim)">
-      <p>
-        I'm an AI Platform Engineer based in Chennai, currently building production GenAI systems at
-        SportsMechanics &mdash; self-hosted LLM inference, real-time RAG search, and multi-agent pipelines
-        serving millions of users.
-      </p>
-      <p>
-        Before that, I built agentic AI systems at ShortCastle Technologies and completed an AI research
-        internship on a Microsoft academic-industry collaboration at University College Dublin, where I
-        also earned my MSc in Computer Science. My work sits at the intersection of applied ML and
-        infrastructure: I care as much about SLOs, autoscaling, and cost as I do about model quality.
-      </p>
-      <p>
-        Currently exploring AI/GenAI/LLM Engineering roles in the Netherlands (Highly Skilled Migrant
-        visa eligible) and open to relocation.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="max-w-6xl mx-auto px-6 py-16 border-t" style="border-color:var(--line-dim)">
-  <p class="eyebrow mb-3">02 &middot; projects</p>
-  <h2 class="display text-2xl font-semibold mb-10">Featured Work</h2>
-
-  <div class="grid sm:grid-cols-2 gap-6">
-
-    <div class="corner panel p-6 flex flex-col justify-between">
-      <div>
-        <h3 class="font-semibold text-lg mb-1">Distributed RAG Pipeline</h3>
-        <p class="text-xs mono mb-3" style="color:var(--amber)">event-driven ingestion &middot; KEDA autoscaling</p>
-        <p class="text-sm mb-4" style="color:var(--text-dim)">
-          Kafka &rarr; KEDA-autoscaled Kubernetes workers &rarr; Qdrant, with semantic chunking and a
-          dead-letter queue for fault tolerance. The blueprint behind the 12M-user, sub-15ms production
-          pipeline.
-        </p>
-      </div>
-      <div>
-        <div class="flex flex-wrap gap-1.5 mb-4">
-          <span class="tag">Kafka</span><span class="tag">Kubernetes</span><span class="tag">KEDA</span><span class="tag">Qdrant</span><span class="tag">Terraform</span>
-        </div>
-        <a href="https://github.com/maddy333/kafka-keda-rag-pipeline" target="_blank" rel="noopener noreferrer" class="text-sm mono" style="color:var(--teal)">github.com/maddy333/kafka-keda-rag-pipeline &rarr;</a>
-      </div>
-    </div>
-
-    <div class="corner panel p-6 flex flex-col justify-between">
-      <div>
-        <h3 class="font-semibold text-lg mb-1">GenAI Gateway</h3>
-        <p class="text-xs mono mb-3" style="color:var(--amber)">multi-region &middot; active-active LLM routing</p>
-        <p class="text-sm mb-4" style="color:var(--text-dim)">
-          Semantic caching, per-tenant FinOps budget enforcement, and circuit-breaker failover between
-          self-hosted vLLM and OpenAI. The blueprint behind the $3K/month cost-elimination result.
-        </p>
-      </div>
-      <div>
-        <div class="flex flex-wrap gap-1.5 mb-4">
-          <span class="tag">FastAPI</span><span class="tag">Redis</span><span class="tag">OpenTelemetry</span><span class="tag">Prometheus</span>
-        </div>
-        <a href="https://github.com/maddy333/gateway" target="_blank" rel="noopener noreferrer" class="text-sm mono" style="color:var(--teal)">github.com/maddy333/gateway &rarr;</a>
-      </div>
-    </div>
-
-    <div class="corner panel p-6 flex flex-col justify-between">
-      <div>
-        <h3 class="font-semibold text-lg mb-1">Agentic AI</h3>
-        <p class="text-xs mono mb-3" style="color:var(--amber)">multi-agent control plane &middot; HITL</p>
-        <p class="text-sm mb-4" style="color:var(--text-dim)">
-          Autonomous agent orchestrator on Temporal.io for durable, crash-resilient execution, with
-          LangGraph state-machine agents and async human-in-the-loop safety overrides.
-        </p>
-      </div>
-      <div>
-        <div class="flex flex-wrap gap-1.5 mb-4">
-          <span class="tag">Temporal.io</span><span class="tag">LangGraph</span><span class="tag">PostgreSQL</span>
-        </div>
-        <a href="https://github.com/maddy333/agentic_AI" target="_blank" rel="noopener noreferrer" class="text-sm mono" style="color:var(--teal)">github.com/maddy333/agentic_AI &rarr;</a>
-      </div>
-    </div>
-
-    <div class="corner panel p-6 flex flex-col justify-between">
-      <div>
-        <h3 class="font-semibold text-lg mb-1">Fencing-LLM</h3>
-        <p class="text-xs mono mb-3" style="color:var(--amber)">QLoRA fine-tuning &middot; edge inference</p>
-        <p class="text-sm mb-4" style="color:var(--text-dim)">
-          Fine-tuned Llama via 4-bit QLoRA for edge deployment: JSON compliance 65%&rarr;98%, VRAM
-          5.8GB&rarr;1.6GB, throughput 22&rarr;45 tok/s. Tracked in MLflow.
-        </p>
-      </div>
-      <div>
-        <div class="flex flex-wrap gap-1.5 mb-4">
-          <span class="tag">QLoRA</span><span class="tag">PEFT</span><span class="tag">CUDA</span><span class="tag">MLflow</span>
-        </div>
-        <a href="https://github.com/maddy333/fencingllm" target="_blank" rel="noopener noreferrer" class="text-sm mono" style="color:var(--teal)">github.com/maddy333/fencingllm &rarr;</a>
-      </div>
-    </div>
-
-    <div class="corner panel p-6 flex flex-col justify-between">
-      <div>
-        <h3 class="font-semibold text-lg mb-1">Vector</h3>
-        <p class="text-xs mono mb-3" style="color:var(--amber)">real-time retrieval engine</p>
-        <p class="text-sm mb-4" style="color:var(--text-dim)">
-          Zero-downtime CDC ingestion (Debezium &rarr; Kafka) feeding hybrid dense + BM25 search across
-          Qdrant and OpenSearch, with reciprocal rank fusion and live embedding-model migration.
-        </p>
-      </div>
-      <div>
-        <div class="flex flex-wrap gap-1.5 mb-4">
-          <span class="tag">Debezium</span><span class="tag">Qdrant</span><span class="tag">OpenSearch</span><span class="tag">asyncpg</span>
-        </div>
-        <a href="https://github.com/maddy333/vector" target="_blank" rel="noopener noreferrer" class="text-sm mono" style="color:var(--teal)">github.com/maddy333/vector &rarr;</a>
-      </div>
-    </div>
-
-    <div class="corner panel p-6 flex flex-col justify-between">
-      <div>
-        <h3 class="font-semibold text-lg mb-1">Terraform AI Platform</h3>
-        <p class="text-xs mono mb-3" style="color:var(--amber)">production infrastructure blueprint</p>
-        <p class="text-sm mb-4" style="color:var(--text-dim)">
-          Modular Terraform IaC for AI workloads on AWS &mdash; EKS, RDS, Redis, ALB, zero-trust IAM,
-          and multi-tenant environment separation.
-        </p>
-      </div>
-      <div>
-        <div class="flex flex-wrap gap-1.5 mb-4">
-          <span class="tag">Terraform</span><span class="tag">AWS EKS</span><span class="tag">IAM</span>
-        </div>
-        <a href="https://github.com/maddy333/terraform-aws-ai-platform" target="_blank" rel="noopener noreferrer" class="text-sm mono" style="color:var(--teal)">github.com/maddy333/terraform-aws-ai-platform &rarr;</a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience" class="max-w-6xl mx-auto px-6 py-16 border-t" style="border-color:var(--line-dim)">
-  <p class="eyebrow mb-3">03 &middot; experience</p>
-  <h2 class="display text-2xl font-semibold mb-10">Timeline</h2>
-
-  <div class="space-y-8">
-    <div class="grid sm:grid-cols-4 gap-2 sm:gap-6">
-      <p class="mono text-sm" style="color:var(--text-dim)">Oct 2025 &mdash; Present</p>
-      <div class="sm:col-span-3">
-        <p class="font-semibold">AI Platform Engineer <span style="color:var(--text-dim);font-weight:400">&middot; SportsMechanics India</span></p>
-        <p class="text-sm mt-1" style="color:var(--text-dim)">Self-hosted LLM inference at sub-15ms P99 for 12M+ users; Terraform/Helm IaC cutting provisioning from 5hrs to under 2min; RAG-based semantic video search at 96% accuracy.</p>
-      </div>
-    </div>
-    <div class="grid sm:grid-cols-4 gap-2 sm:gap-6">
-      <p class="mono text-sm" style="color:var(--text-dim)">Jan 2024 &mdash; Sep 2025</p>
-      <div class="sm:col-span-3">
-        <p class="font-semibold">GenAI Engineer <span style="color:var(--text-dim);font-weight:400">&middot; ShortCastle Technologies</span></p>
-        <p class="text-sm mt-1" style="color:var(--text-dim)">Production agentic AI system over 500K+ chess positions; end-to-end MLOps platform sustaining 99.9% uptime over 18 months.</p>
-      </div>
-    </div>
-    <div class="grid sm:grid-cols-4 gap-2 sm:gap-6">
-      <p class="mono text-sm" style="color:var(--text-dim)">Jun 2023 &mdash; Aug 2023</p>
-      <div class="sm:col-span-3">
-        <p class="font-semibold">AI Research Intern <span style="color:var(--text-dim);font-weight:400">&middot; Microsoft Academic-Industry Project, UCD</span></p>
-        <p class="text-sm mt-1" style="color:var(--text-dim)">Fraud-detection ML system (BiLSTM + BERT) achieving 98% accuracy on the WelFake benchmark.</p>
-      </div>
-    </div>
-    <div class="grid sm:grid-cols-4 gap-2 sm:gap-6">
-      <p class="mono text-sm" style="color:var(--text-dim)">May 2021 &mdash; Jul 2022</p>
-      <div class="sm:col-span-3">
-        <p class="font-semibold">Associate Data Engineer <span style="color:var(--text-dim);font-weight:400">&middot; Guardian Life Insurance</span></p>
-        <p class="text-sm mt-1" style="color:var(--text-dim)">Azure Data Factory + Databricks ETL processing 200GB/day; 80% throughput improvement.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" class="max-w-6xl mx-auto px-6 py-16 border-t" style="border-color:var(--line-dim)">
-  <p class="eyebrow mb-3">04 &middot; skills</p>
-  <h2 class="display text-2xl font-semibold mb-10">Stack</h2>
-
-  <div class="grid sm:grid-cols-2 gap-8">
-    <div>
-      <p class="mono text-sm mb-2" style="color:var(--amber)">LLM &amp; GenAI</p>
-      <p class="text-sm" style="color:var(--text-dim)">LangChain, LangGraph, Agentic AI, RAG (Hybrid &amp; Semantic), QLoRA/LoRA/PEFT, Quantization (NF4), vLLM, Ollama, OpenAI API, Anthropic API</p>
-    </div>
-    <div>
-      <p class="mono text-sm mb-2" style="color:var(--amber)">LLMOps &amp; MLOps</p>
-      <p class="text-sm" style="color:var(--text-dim)">MLflow, Model Registry, RAGAS, LLM Guardrails, CI/CD, CUDA, PyTorch, HuggingFace, Asyncio</p>
-    </div>
-    <div>
-      <p class="mono text-sm mb-2" style="color:var(--amber)">Retrieval &amp; Vector Store</p>
-      <p class="text-sm" style="color:var(--text-dim)">Qdrant, OpenSearch, Pinecone, Milvus, FAISS, ChromaDB, BM25, Reciprocal Rank Fusion</p>
-    </div>
-    <div>
-      <p class="mono text-sm mb-2" style="color:var(--amber)">Platform &amp; Infrastructure</p>
-      <p class="text-sm" style="color:var(--text-dim)">AWS (EKS, EC2, S3, IAM), Terraform, Kubernetes (KEDA/HPA), Helm, Kafka, Temporal.io, Redis, Prometheus, Grafana, OpenTelemetry, FastAPI</p>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="max-w-6xl mx-auto px-6 py-20 border-t" style="border-color:var(--line-dim)">
-  <div class="corner panel p-8 sm:p-12 text-center max-w-2xl mx-auto">
-    <p class="eyebrow mb-3">05 &middot; contact</p>
-    <h2 class="display text-2xl sm:text-3xl font-semibold mb-4">Let's build something.</h2>
-    <p class="mb-8" style="color:var(--text-dim)">
-      Open to AI / GenAI / LLM / AI Platform Engineer roles &mdash; Netherlands (HSM-visa eligible),
-      Chennai, Bangalore, or remote.
+<main id="top">
+<section class="hero">
+  <div class="container fade">
+    <div class="kicker">AI Platform Engineer · GenAI · LLM Infrastructure</div>
+    <h1>I build the <span>systems behind AI.</span></h1>
+    <p class="lead">
+      I engineer production-grade LLM platforms — from self-hosted inference and
+      event-driven RAG to multi-agent orchestration, evaluation, and cloud infrastructure.
     </p>
-    <div class="flex flex-wrap justify-center gap-4">
-      <a href="mailto:madhavm60@gmail.com" class="btn-primary">Email Me</a>
-      <a href="https://linkedin.com/in/mohan60" target="_blank" rel="noopener noreferrer" class="btn-ghost">LinkedIn</a>
-      <a href="https://github.com/maddy333" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub</a>
+    <div class="actions">
+      <a class="btn primary" href="#work">Explore my work</a>
+      <a class="btn" href="MadhavMohan_CV.pdf">Download résumé</a>
+      <a class="btn" href="https://www.linkedin.com/in/mohan60" target="_blank">LinkedIn ↗</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>&lt;15ms</strong><small>P99 inference latency · 12M+ users</small></div>
+      <div class="metric"><strong>$3K/mo</strong><small>vendor cost eliminated</small></div>
+      <div class="metric"><strong>65→98%</strong><small>JSON schema compliance</small></div>
+      <div class="metric"><strong>5hr→2min</strong><small>environment provisioning</small></div>
     </div>
   </div>
 </section>
 
-<footer class="max-w-6xl mx-auto px-6 py-8 text-center text-xs mono border-t" style="border-color:var(--line-dim);color:var(--text-dim)">
-  &copy; 2026 Madhav Mohan &middot; built with Tailwind, deployed on GitHub Pages
+<section id="about">
+  <div class="container about fade">
+    <div>
+      <div class="section-num">01 · profile</div>
+      <h2>Engineering AI beyond the demo.</h2>
+    </div>
+    <div>
+      <p>
+        I'm an <strong>AI Platform Engineer</strong> building production GenAI systems at
+        SportsMechanics. My work spans self-hosted LLM inference, real-time retrieval,
+        agentic systems, observability, autoscaling, and infrastructure as code.
+      </p>
+      <p>
+        Previously, I built agentic AI systems at ShortCastle Technologies and worked on
+        an AI research project with Microsoft at University College Dublin, where I earned
+        an MSc in Computer Science.
+      </p>
+      <p>
+        I care about the full system: <strong>model quality, latency, reliability, cost,
+        security, and operational simplicity</strong> — not just getting an LLM to produce an answer.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="container fade">
+    <div class="section-head">
+      <div><div class="section-num">02 · selected work</div><h2>Systems I've built</h2></div>
+      <div class="section-note">Open-source blueprints distilled from real production engineering problems.</div>
+    </div>
+
+    <div class="projects">
+      <article class="card">
+        <div>
+          <div class="project-type">Retrieval · Infrastructure</div>
+          <h3>Distributed RAG Pipeline</h3>
+          <p>Event-driven ingestion using Kafka and KEDA-autoscaled Kubernetes workers feeding Qdrant, with semantic chunking and dead-letter handling for fault tolerance.</p>
+          <div class="tags"><span class="tag">Kafka</span><span class="tag">Kubernetes</span><span class="tag">KEDA</span><span class="tag">Qdrant</span><span class="tag">Terraform</span></div>
+        </div>
+        <a class="repo" href="https://github.com/maddy333/kafka-keda-rag-pipeline" target="_blank">View repository →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="project-type">LLM Gateway · FinOps</div>
+          <h3>GenAI Gateway</h3>
+          <p>Multi-region LLM routing with semantic caching, per-tenant budget enforcement and circuit-breaker failover between self-hosted vLLM and OpenAI.</p>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">Redis</span><span class="tag">OpenTelemetry</span><span class="tag">Prometheus</span></div>
+        </div>
+        <a class="repo" href="https://github.com/maddy333/gateway" target="_blank">View repository →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="project-type">Agents · Orchestration</div>
+          <h3>Agentic AI Control Plane</h3>
+          <p>Durable multi-agent orchestration using Temporal.io and LangGraph, with crash-resilient execution and asynchronous human-in-the-loop safety overrides.</p>
+          <div class="tags"><span class="tag">Temporal.io</span><span class="tag">LangGraph</span><span class="tag">PostgreSQL</span></div>
+        </div>
+        <a class="repo" href="https://github.com/maddy333/agentic_AI" target="_blank">View repository →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="project-type">Fine-tuning · Edge AI</div>
+          <h3>Fencing-LLM</h3>
+          <p>QLoRA fine-tuning of Llama for schema-valid structured output, reducing VRAM requirements while improving JSON compliance for edge inference.</p>
+          <div class="tags"><span class="tag">QLoRA</span><span class="tag">PEFT</span><span class="tag">CUDA</span><span class="tag">MLflow</span></div>
+        </div>
+        <a class="repo" href="https://github.com/maddy333/fencingllm" target="_blank">View repository →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="project-type">Search · Data Infrastructure</div>
+          <h3>Vector Retrieval Engine</h3>
+          <p>Zero-downtime CDC ingestion with Debezium and Kafka feeding hybrid dense + BM25 retrieval across Qdrant and OpenSearch with reciprocal-rank fusion.</p>
+          <div class="tags"><span class="tag">Debezium</span><span class="tag">Qdrant</span><span class="tag">OpenSearch</span><span class="tag">RRF</span></div>
+        </div>
+        <a class="repo" href="https://github.com/maddy333/vector" target="_blank">View repository →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="project-type">Cloud · IaC</div>
+          <h3>Terraform AI Platform</h3>
+          <p>Modular AWS infrastructure blueprint for AI workloads covering EKS, RDS, Redis, ALB, zero-trust IAM and multi-tenant environment separation.</p>
+          <div class="tags"><span class="tag">Terraform</span><span class="tag">AWS EKS</span><span class="tag">IAM</span><span class="tag">Redis</span></div>
+        </div>
+        <a class="repo" href="https://github.com/maddy333/terraform-aws-ai-platform" target="_blank">View repository →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container fade">
+    <div class="section-head">
+      <div><div class="section-num">03 · experience</div><h2>Where I've worked</h2></div>
+    </div>
+    <div class="timeline">
+      <div class="role">
+        <div class="role-meta">OCT 2025 — PRESENT</div>
+        <h3>AI Platform Engineer <span class="role-company">· SportsMechanics India</span></h3>
+        <p>Self-hosted LLM inference, production RAG, Kubernetes infrastructure, observability and autoscaling for AI systems serving millions of users.</p>
+      </div>
+      <div class="role">
+        <div class="role-meta">JAN 2024 — SEP 2025</div>
+        <h3>GenAI Engineer <span class="role-company">· ShortCastle Technologies</span></h3>
+        <p>Designed multi-step agentic AI systems, retrieval pipelines and MLOps workflows, including automated evaluation and deployment gates.</p>
+      </div>
+      <div class="role">
+        <div class="role-meta">JUN 2023 — AUG 2023</div>
+        <h3>AI Research Intern <span class="role-company">· Microsoft Academic–Industry Project, UCD</span></h3>
+        <p>Built and deployed an NLP misinformation-detection system using BERT and Bi-LSTM, with Azure-based deployment and CI/CD.</p>
+      </div>
+      <div class="role">
+        <div class="role-meta">MAY 2021 — JUL 2022</div>
+        <h3>Associate Data Engineer <span class="role-company">· Guardian Life Insurance</span></h3>
+        <p>Built Azure Data Factory and Databricks ETL pipelines and automated reporting workflows for large-scale insurance data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="container fade">
+    <div class="section-head">
+      <div><div class="section-num">04 · technical stack</div><h2>What I work with</h2></div>
+    </div>
+    <div class="stack">
+      <div class="stack-item"><h4>LLM & GenAI</h4><p>LangGraph · LangChain · RAG · Agentic AI · QLoRA · PEFT · vLLM · Ollama · OpenAI · Anthropic</p></div>
+      <div class="stack-item"><h4>LLMOps & MLOps</h4><p>MLflow · RAGAS · LLM Guardrails · PyTorch · Hugging Face · CUDA · Asyncio · CI/CD</p></div>
+      <div class="stack-item"><h4>Retrieval</h4><p>Qdrant · OpenSearch · Pinecone · Milvus · FAISS · ChromaDB · BM25 · Reciprocal Rank Fusion</p></div>
+      <div class="stack-item"><h4>Platform</h4><p>AWS · EKS · EC2 · S3 · IAM · Terraform · Kubernetes · KEDA · Helm · Kafka · Temporal · Redis</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container fade">
+    <div class="contact-box">
+      <div class="section-num">05 · contact</div>
+      <h2>Building AI that survives production.</h2>
+      <p>Open to AI / GenAI / LLM Platform Engineering opportunities in the Netherlands, India, or remote.</p>
+      <div class="actions" style="justify-content:center">
+        <a class="btn primary" href="mailto:madhavm60@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/mohan60" target="_blank">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/maddy333" target="_blank">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">© 2026 Madhav Mohan · AI Platform Engineer</div>
 </footer>
 
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add("show"); });
+},{threshold:.08});
+document.querySelectorAll(".fade").forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
