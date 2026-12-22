@@ -1,0 +1,142 @@
+---
+import Icon from "./Icon.astro";
+import ProjectArt from "./ProjectArt.astro";
+import { featured, moreProjects } from "../data/site";
+
+const aegisShots = [
+  { src: "/img/aegis-approval.webp", label: "Approval gate", alt: "Dashboard: an incident awaiting human approval, showing the proposed rollback, its risk level and the argument hash" },
+  { src: "/img/aegis-evidence.webp", label: "Evidence & RAG", alt: "Dashboard: root-cause analysis with telemetry and runbook citations with similarity scores" },
+  { src: "/img/aegis-injection.webp", label: "Injection blocked", alt: "Dashboard: a prompt-injection attempt from a log line blocked by the policy engine" },
+  { src: "/img/aegis-audit.webp", label: "Audit chain", alt: "Dashboard: the append-only SHA-256 chained audit log, verified from genesis" },
+];
+const demoVideo = "https://github.com/maddy333/enterprise-agentic-ai-operations-platform/blob/main/docs/media/agentic-ai-ops-demo.mp4";
+---
+<section id="projects" class="section">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+  <div class="container-x">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow reveal">Featured projects</p>
+        <h2 class="h-section reveal mt-5 max-w-3xl" style="--d:80ms">Systems built to <span class="text-grad">survive production.</span></h2>
+      </div>
+      <p class="reveal max-w-sm text-[15px] leading-relaxed text-fog-400" style="--d:160ms">
+        Open source, documented, and honest about what is verified and what is not.
+      </p>
+    </div>
+
+    <div class="mt-14 space-y-6">
+      {featured.map((p, idx) => (
+        <article class="panel reveal overflow-hidden" aria-labelledby={`p-${p.slug}`}>
+          <div class:list={["grid lg:grid-cols-[1.25fr_1fr]", idx % 2 === 1 && "lg:grid-cols-[1fr_1.25fr]"]}>
+            <!-- Visual -->
+            <div class:list={["relative border-b border-white/[0.06] p-4 sm:p-6 lg:border-b-0", idx % 2 === 1 ? "lg:order-last lg:border-l" : "lg:border-r"]}>
+              <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_0%,rgb(125_211_252/0.10),transparent)]"></div>
+              <div class="tilt relative" data-tilt>
+                <div class="overflow-hidden rounded-xl border border-white/10 bg-ink-950 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9),0_0_0_1px_rgb(255_255_255/0.02)]">
+                  <div class="flex items-center gap-1.5 border-b border-white/[0.06] bg-white/[0.02] px-3 py-2">
+                    <span class="size-2.5 rounded-full bg-white/10"></span><span class="size-2.5 rounded-full bg-white/10"></span><span class="size-2.5 rounded-full bg-white/10"></span>
+                    <span class="mx-auto truncate rounded-md bg-white/[0.04] px-3 py-0.5 font-mono text-[10px] text-fog-400">{p.slug === "aegisops" ? "localhost:3000 · incidents" : "localhost:3000 · chat"}</span>
+                  </div>
+                  {p.slug === "aegisops" ? (
+                    <div class="gallery" data-gallery>
+                      <div class="relative aspect-[16/10]">
+                        {aegisShots.map((s, i) => (
+                          <div id={`shot-${i}`} role="tabpanel" aria-labelledby={`tab-${i}`} data-shot={i}
+                            class:list={["absolute inset-0 transition-opacity duration-500", i === 0 ? "opacity-100" : "opacity-0"]}>
+                            <img src={s.src} alt={s.alt} width="1400" height="875" loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <ProjectArt art={p.art} class="block aspect-[16/10] w-full" />
+                  )}
+                </div>
+              </div>
+              {p.slug === "aegisops" && (
+                <div role="tablist" aria-label="AegisOps screens" class="relative mt-4 flex flex-wrap gap-1.5">
+                  {aegisShots.map((s, i) => (
+                    <button role="tab" id={`tab-${i}`} aria-controls={`shot-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-tab={i}
+                      class="rounded-full border border-white/10 px-3 py-1.5 text-[12px] text-fog-400 transition-colors hover:text-fog-100 aria-selected:border-sky/50 aria-selected:bg-sky/10 aria-selected:text-sky">
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <!-- Content -->
+            <div class="flex flex-col p-6 sm:p-9">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-[11px] text-fog-400">{String(idx + 1).padStart(2, "0")}</span>
+                <span class="h-px w-8 bg-white/10"></span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-mint">{p.kicker}</span>
+              </div>
+              <h3 id={`p-${p.slug}`} class="mt-4 text-[1.7rem] font-semibold leading-tight tracking-[-0.03em] sm:text-[2rem]">{p.title}</h3>
+              <p class="mt-4 leading-relaxed text-fog-300">{p.summary}</p>
+
+              <details class="group mt-6 rounded-xl border border-white/[0.07] bg-white/[0.02] open:bg-white/[0.03]">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium text-fog-200 [&::-webkit-details-marker]:hidden">
+                  Engineering highlights
+                  <Icon name="chevron-right" size={16} class="text-fog-400 transition-transform duration-300 group-open:rotate-90" />
+                </summary>
+                <ul class="space-y-2.5 px-4 pb-4 text-[13.5px] leading-relaxed text-fog-300">
+                  {p.highlights.map((h) => (
+                    <li class="flex gap-2.5"><span class="mt-[0.55em] size-1 shrink-0 rounded-full bg-sky"></span>{h}</li>
+                  ))}
+                </ul>
+                {p.note && <p class="border-t border-white/[0.06] px-4 py-3 text-[12.5px] text-fog-400"><span class="text-amber">Scope:</span> {p.note}</p>}
+              </details>
+
+              <ul class="mt-6 flex flex-wrap gap-1.5" aria-label="Technology stack">
+                {p.stack.map((t) => <li class="chip">{t}</li>)}
+              </ul>
+
+              <div class="mt-auto flex flex-wrap gap-3 pt-8">
+                <a href={p.repo} target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic !h-10 !text-[13px]">
+                  <Icon si="github" size={15} /> View repository<span class="sr-only"> (opens in a new tab)</span>
+                </a>
+                {p.slug === "aegisops" && (
+                  <a href={demoVideo} target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic !h-10 !text-[13px]">
+                    <Icon name="rocket" size={15} /> Watch demo<span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <h3 class="reveal mt-24 flex items-center gap-4 font-mono text-[12px] uppercase tracking-[0.16em] text-fog-400">
+      More systems <span class="h-px flex-1 bg-white/[0.07]"></span>
+    </h3>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {moreProjects.map((p, i) => (
+        <li class="reveal" style={`--d:${(i % 3) * 80}ms`}>
+          <a href={p.repo} target="_blank" rel="noopener noreferrer" data-tilt class="tilt panel spotlight group flex h-full flex-col overflow-hidden transition-[border-color] duration-500 hover:border-white/15">
+            <div class="relative overflow-hidden border-b border-white/[0.06]">
+              <ProjectArt art={p.art} class="block aspect-[16/9] w-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" />
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-mint">{p.kicker}</p>
+              <h4 class="mt-2 flex items-center justify-between gap-2 text-lg font-medium tracking-tight">
+                {p.title}
+                <Icon name="arrow-up-right" size={17} class="shrink-0 text-fog-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky" />
+              </h4>
+              <p class="mt-2 text-[13.5px] leading-relaxed text-fog-400">{p.summary}</p>
+              <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">
+                {p.stack.map((t) => <li class="chip !text-[10px]">{t}</li>)}
+              </ul>
+            </div>
+            <span class="sr-only">(opens repository in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tilt { transform-style: preserve-3d; transition: transform 0.6s var(--ease-out-expo); will-change: transform; }
+</style>

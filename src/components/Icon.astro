@@ -1,0 +1,33 @@
+---
+// Inlines an SVG at build time. `name` is a lucide icon; `si` is a simple-icons slug;
+// "linkedin" is drawn here because neither set ships it.
+import * as simpleIcons from "simple-icons";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+
+interface Props { name?: string; si?: string; size?: number; class?: string; brandColor?: boolean; label?: string }
+const { name, si, size = 18, class: cls = "", brandColor = false, label } = Astro.props;
+const aria = label ? `role="img" aria-label="${label}"` : `aria-hidden="true"`;
+
+let svg = "";
+if (si) {
+  const key = "si" + si[0].toUpperCase() + si.slice(1);
+  const icon = (simpleIcons as unknown as Record<string, { path: string; hex: string }>)[key];
+  if (!icon) throw new Error(`simple-icons: missing ${si}`);
+  // Dark brand colours vanish on a dark page; fall back to currentColor.
+  const lum = parseInt(icon.hex.slice(0, 2), 16) * 0.3 + parseInt(icon.hex.slice(2, 4), 16) * 0.59 + parseInt(icon.hex.slice(4, 6), 16) * 0.11;
+  const fill = brandColor && lum > 70 ? `#${icon.hex}` : "currentColor";
+  svg = `<svg ${aria} class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}"><path d="${icon.path}"/></svg>`;
+} else if (name === "linkedin") {
+  svg = `<svg ${aria} class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>`;
+} else if (name) {
+  const require = createRequire(import.meta.url);
+  const file = require.resolve(`lucide-static/icons/${name}.svg`);
+  const raw = readFileSync(file, "utf8").replace(/<!--[\s\S]*?-->/g, "").trim();
+  // Only rewrite attributes on the root <svg> tag; inner shapes keep their own width/height.
+  svg = raw.replace(/^<svg[\s\S]*?>/, (tag) =>
+    tag.replace(/\s(width|height|class)="[^"]*"/g, "").replace("<svg", `<svg ${aria} class="${cls}" width="${size}" height="${size}"`),
+  );
+}
+---
+<Fragment set:html={svg} />

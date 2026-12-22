@@ -1,0 +1,171 @@
+---
+// Hand-drawn SVG thumbnails: one distinct motif per project, all in the site palette.
+interface Props { art: string; class?: string }
+const { art, class: cls = "" } = Astro.props;
+const S = "#7dd3fc", M = "#86efac", A = "#fcd34d", L = "rgb(255 255 255 / 0.14)";
+const rnd = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const r = rnd(7);
+const scatter = Array.from({ length: 70 }, (_, i) => {
+  const c = [[110, 95], [270, 80], [210, 175]][i % 3];
+  return { x: c[0] + (r() - 0.5) * 110, y: c[1] + (r() - 0.5) * 70, k: i % 3 };
+});
+---
+<svg viewBox="0 0 400 250" class={cls} role="presentation" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id={`g-${art}`} cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color={S} stop-opacity="0.16" />
+      <stop offset="1" stop-color={S} stop-opacity="0" />
+    </radialGradient>
+    <pattern id={`p-${art}`} width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="rgb(255 255 255 / 0.035)" />
+    </pattern>
+    <linearGradient id={`l-${art}`} x1="0" x2="1">
+      <stop offset="0" stop-color={S} /><stop offset="1" stop-color={M} />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="250" fill="#0b0d11" />
+  <rect width="400" height="250" fill={`url(#p-${art})`} />
+  <rect width="400" height="250" fill={`url(#g-${art})`} />
+
+  {art === "copilot" && (
+    <g font-family="ui-monospace, monospace" font-size="8">
+      {[0, 1, 2].map((i) => (
+        <g transform={`translate(${36 + i * 8} ${54 + i * 8})`}>
+          <rect width="92" height="118" rx="8" fill="#12151b" stroke={L} />
+          {[0, 1, 2, 3, 4, 5, 6].map((j) => <rect x="12" y={22 + j * 12} width={j % 3 === 2 ? 46 : 68} height="4" rx="2" fill="rgb(255 255 255 / 0.1)" />)}
+        </g>
+      ))}
+      <rect x="64" y="112" width="68" height="16" rx="3" fill={S} fill-opacity="0.18" stroke={S} stroke-opacity="0.5" />
+      <path d="M150 118 C 175 118, 180 92, 205 92" stroke={`url(#l-${art})`} stroke-width="1.5" fill="none" class="flow-line" />
+      <rect x="205" y="44" width="164" height="162" rx="12" fill="#10131a" stroke={L} />
+      <rect x="219" y="60" width="96" height="22" rx="11" fill="rgb(255 255 255 / 0.06)" />
+      <text x="230" y="74" fill="#c3cad4">Ask your documents…</text>
+      <rect x="219" y="92" width="136" height="64" rx="10" fill={S} fill-opacity="0.08" stroke={S} stroke-opacity="0.3" />
+      {[0, 1, 2].map((j) => <rect x="231" y={104 + j * 11} width={j === 2 ? 70 : 110} height="4" rx="2" fill={S} fill-opacity="0.5" />)}
+      <rect x="219" y="164" width="52" height="16" rx="8" fill="none" stroke={M} stroke-opacity="0.6" />
+      <text x="228" y="175" fill={M}>source 1</text>
+      <rect x="277" y="164" width="48" height="16" rx="8" fill="none" stroke={M} stroke-opacity="0.6" />
+      <text x="284" y="175" fill={M}>source 2</text>
+      <circle cx="353" cy="190" r="3" fill={M}><animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite" /></circle>
+    </g>
+  )}
+
+  {art === "rag" && (
+    <g>
+      {[0, 1, 2, 3].map((i) => (
+        <g>
+          <path d={`M30 ${70 + i * 36} H150`} stroke={L} />
+          <path d={`M30 ${70 + i * 36} H150`} stroke={S} stroke-width="2" class="flow-line" style={`animation-delay:${-i * 0.3}s`} />
+        </g>
+      ))}
+      <rect x="150" y="56" width="18" height="136" rx="4" fill={S} fill-opacity="0.12" stroke={S} stroke-opacity="0.5" />
+      {[0, 1, 2].map((i) => (
+        <g transform={`translate(196 ${58 + i * 46})`}>
+          <rect width="76" height="34" rx="8" fill="#12151b" stroke={i === 2 ? A : L} stroke-dasharray={i === 2 ? "3 3" : ""} />
+          <circle cx="14" cy="17" r="4" fill={i === 2 ? A : M} />
+          <rect x="26" y="14" width="38" height="6" rx="3" fill="rgb(255 255 255 / 0.12)" />
+          <path d="M168 0" />
+        </g>
+      ))}
+      <path d="M272 75 C 300 75, 300 125, 318 125 M272 121 H318 M272 167 C 300 167, 300 125, 318 125" stroke={M} stroke-opacity="0.6" fill="none" />
+      <ellipse cx="350" cy="102" rx="30" ry="9" fill="#12151b" stroke={M} />
+      <path d="M320 102 V148 A30 9 0 0 0 380 148 V102" fill="#12151b" stroke={M} />
+      <ellipse cx="350" cy="125" rx="30" ry="9" fill="none" stroke={M} stroke-opacity="0.35" />
+      <text x="196" y="218" font-family="ui-monospace, monospace" font-size="8" fill="#7b8594">KEDA autoscale · DLQ</text>
+    </g>
+  )}
+
+  {art === "gateway" && (
+    <g>
+      <circle cx="70" cy="125" r="22" fill="#12151b" stroke={S} />
+      <path d="M62 125h16M70 117v16" stroke={S} />
+      <rect x="150" y="95" width="70" height="60" rx="12" fill={S} fill-opacity="0.1" stroke={S} stroke-opacity="0.6" />
+      <text x="185" y="130" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill={S}>route</text>
+      <path d="M92 125 H150" stroke={S} class="flow-line" stroke-width="1.5" />
+      {[[62, M, "vLLM"], [125, M, "cache"], [188, A, "fallback"]].map(([y, c, t]) => (
+        <g>
+          <path d={`M220 125 C 260 125, 260 ${y}, 290 ${y}`} stroke={c as string} stroke-opacity="0.7" fill="none" class={t === "fallback" ? "" : "flow-line"} stroke-dasharray={t === "fallback" ? "2 5" : undefined} />
+          <rect x="290" y={(y as number) - 16} width="80" height="32" rx="8" fill="#12151b" stroke={c as string} stroke-opacity="0.6" />
+          <text x="330" y={(y as number) + 3} text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill={c as string}>{t}</text>
+        </g>
+      ))}
+      <rect x="150" y="175" width="70" height="8" rx="4" fill="rgb(255 255 255 / 0.06)" />
+      <rect x="150" y="175" width="48" height="8" rx="4" fill={`url(#l-${art})`} />
+      <text x="150" y="198" font-family="ui-monospace, monospace" font-size="8" fill="#7b8594">per-tenant budget</text>
+    </g>
+  )}
+
+  {art === "control" && (
+    <g font-family="ui-monospace, monospace" font-size="8">
+      {[[60, 125, "start", S], [150, 70, "agent", S], [150, 180, "agent", S], [245, 125, "human", A], [340, 125, "done", M]].map(([x, y, t, c]) => (
+        <g>
+          <circle cx={x as number} cy={y as number} r="20" fill="#12151b" stroke={c as string} stroke-opacity="0.8" />
+          <text x={x as number} y={(y as number) + 3} text-anchor="middle" fill={c as string}>{t}</text>
+        </g>
+      ))}
+      <path d="M80 118 L130 78 M80 132 L130 172 M170 78 L225 118 M170 172 L225 132" stroke={S} stroke-opacity="0.6" class="flow-line" />
+      <path d="M265 125 H320" stroke={M} class="flow-line" />
+      <path d="M232 146 q13 30 26 0" stroke={A} fill="none" stroke-dasharray="2 3" />
+      <rect x="196" y="190" width="98" height="20" rx="10" fill="none" stroke={A} stroke-opacity="0.5" />
+      <text x="245" y="203" text-anchor="middle" fill={A}>awaiting approval</text>
+      <text x="40" y="226" fill="#7b8594">durable: resumes after crash</text>
+    </g>
+  )}
+
+  {art === "finetune" && (
+    <g font-family="ui-monospace, monospace" font-size="8">
+      <path d="M40 40 V200 H230" stroke={L} fill="none" />
+      <path d="M40 60 C 70 70, 80 140, 120 160 S 200 182, 230 186" stroke={`url(#l-${art})`} stroke-width="2" fill="none" />
+      <path d="M40 60 C 70 70, 80 140, 120 160 S 200 182, 230 186 V200 H40Z" fill={S} fill-opacity="0.06" />
+      <text x="44" y="34" fill="#7b8594">loss</text>
+      <rect x="250" y="50" width="122" height="150" rx="10" fill="#12151b" stroke={L} />
+      <text x="262" y="72" fill={S}>{"{"}</text>
+      <text x="274" y="88" fill="#c3cad4">"label": <tspan fill={M}>"…"</tspan>,</text>
+      <text x="274" y="104" fill="#c3cad4">"fields": <tspan fill={M}>[…]</tspan>,</text>
+      <text x="274" y="120" fill="#c3cad4">"valid": <tspan fill={A}>true</tspan></text>
+      <text x="262" y="136" fill={S}>{"}"}</text>
+      <rect x="262" y="160" width="98" height="22" rx="11" fill={M} fill-opacity="0.1" stroke={M} stroke-opacity="0.5" />
+      <text x="311" y="174" text-anchor="middle" fill={M}>schema-valid ✓</text>
+    </g>
+  )}
+
+  {art === "vector" && (
+    <g>
+      {scatter.map((p) => <circle cx={p.x} cy={p.y} r={p.k === 0 ? 2.4 : 1.8} fill={[S, M, "#9aa4b2"][p.k]} fill-opacity={p.k === 0 ? 0.9 : 0.5} />)}
+      <circle cx="110" cy="95" r="44" fill="none" stroke={S} stroke-opacity="0.4" stroke-dasharray="3 4" />
+      <path d="M330 210 L118 100" stroke={A} stroke-width="1.5" class="flow-line" />
+      <circle cx="330" cy="210" r="6" fill={A} />
+      <text x="290" y="232" font-family="ui-monospace, monospace" font-size="8" fill={A}>query → RRF</text>
+      <g font-family="ui-monospace, monospace" font-size="8">
+        <rect x="292" y="28" width="86" height="44" rx="8" fill="#12151b" stroke={L} />
+        <text x="302" y="45" fill={S}>dense</text>
+        <text x="302" y="60" fill={M}>bm25</text>
+      </g>
+    </g>
+  )}
+
+  {art === "terraform" && (
+    <g>
+      {[0, 1, 2].map((z) =>
+        [0, 1, 2].map((x) => {
+          const px = 200 + (x - 1) * 46 - z * 0, py = 160 - z * 34 + (x - 1) * 0;
+          const t = z === 2 && x !== 1;
+          return t ? null : (
+            <g transform={`translate(${px - 23 + (z - 1) * 0} ${py})`}>
+              <path d="M23 0 L46 12 L23 24 L0 12Z" fill={z === 2 ? S : "#1a1e25"} fill-opacity={z === 2 ? 0.25 : 1} stroke={z === 2 ? S : L} />
+              <path d="M0 12 V30 L23 42 V24Z" fill="#12151b" stroke={L} />
+              <path d="M46 12 V30 L23 42 V24Z" fill="#0e1116" stroke={L} />
+            </g>
+          );
+        }),
+      )}
+      <g font-family="ui-monospace, monospace" font-size="8" fill="#7b8594">
+        <text x="40" y="60" fill={S}>module "eks"</text>
+        <text x="40" y="76">module "rds"</text>
+        <text x="40" y="92">module "redis"</text>
+        <text x="40" y="108">module "alb"</text>
+        <text x="300" y="196" fill={M}>terraform plan ✓</text>
+      </g>
+    </g>
+  )}
+</svg>

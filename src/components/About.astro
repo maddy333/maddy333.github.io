@@ -1,0 +1,101 @@
+---
+import Icon from "./Icon.astro";
+import { focusAreas, principles, site } from "../data/site";
+---
+<section id="about" class="section">
+  <div class="container-x">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow reveal">About</p>
+        <h2 class="h-section reveal mt-5" style="--d:80ms">Engineering AI <span class="text-grad">beyond the demo.</span></h2>
+        <div class="reveal mt-7 space-y-4 text-[1.02rem] leading-relaxed text-fog-300" style="--d:160ms">
+          <p>
+            I'm a <strong class="font-medium text-fog-100">{site.title} at {site.company}</strong> in {site.location},
+            building agentic AI for healthcare and life sciences on Google Cloud.
+          </p>
+          <p>
+            My work sits where models meet infrastructure: agents that can be trusted to act, retrieval that grounds them,
+            and the inference, cloud and observability layers that keep them running.
+          </p>
+          <p>
+            <strong class="font-medium text-fog-100">NVIDIA NCA-GENL certified</strong> · MSc in Computing, University College Dublin.
+          </p>
+        </div>
+        <div class="reveal mt-8" style="--d:240ms">
+          <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-fog-400">What I optimise for</p>
+          <ul class="flex flex-wrap gap-2">
+            {principles.map((p) => <li class="chip">{p}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {focusAreas.map((f, i) => (
+          <li class:list={["panel spotlight group reveal p-6 transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-white/15", i === 0 && "sm:col-span-2"]} style={`--d:${i * 60}ms`}>
+            <div class="flex items-start gap-4">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-transparent text-sky transition-colors duration-500 group-hover:border-sky/40 group-hover:text-mint">
+                <Icon name={f.icon} size={20} />
+              </span>
+              <div>
+                <h3 class="text-[1.02rem] font-medium tracking-tight">{f.title}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-fog-400">{f.text}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Interactive architecture -->
+    <figure id="arch" class="panel reveal mt-20 overflow-hidden p-6 sm:p-10">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">How an agent answers</p>
+          <h3 class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">From request to grounded response</h3>
+        </div>
+        <button id="arch-replay" class="btn btn-ghost !h-9 !px-4 !text-[13px]" type="button">
+          <Icon name="activity" size={15} /> Replay
+        </button>
+      </div>
+      <ol id="arch-steps" class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-0">
+        {[
+          { k: "User", d: "A request arrives", icon: "message-square-code" },
+          { k: "AI Agent", d: "Plans the next step", icon: "bot" },
+          { k: "Tools", d: "MCP calls for live data", icon: "workflow" },
+          { k: "RAG", d: "Retrieve & re-rank context", icon: "library" },
+          { k: "LLM", d: "Reasons over evidence", icon: "sparkles" },
+          { k: "Response", d: "Grounded, cited, audited", icon: "shield-check" },
+        ].map((s, i) => (
+          <li class="arch-step relative flex flex-col items-center text-center" data-i={i}>
+            {i > 0 && (
+              <svg class="absolute right-1/2 top-7 hidden h-2 w-full -translate-y-1/2 lg:block" preserveAspectRatio="none" viewBox="0 0 100 2" aria-hidden="true">
+                <line x1="18" y1="1" x2="82" y2="1" stroke="rgb(255 255 255 / 0.12)" stroke-width="1" vector-effect="non-scaling-stroke" />
+                <line class="arch-link flow-line" x1="18" y1="1" x2="82" y2="1" stroke="#7dd3fc" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+              </svg>
+            )}
+            <span class="arch-node relative z-10 grid size-14 place-items-center rounded-2xl border border-white/10 bg-ink-800 text-fog-400 transition-all duration-500">
+              <Icon name={s.icon} size={22} />
+            </span>
+            <span class="mt-3 text-sm font-medium">{s.k}</span>
+            <span class="mt-1 max-w-[11rem] text-xs leading-snug text-fog-400">{s.d}</span>
+          </li>
+        ))}
+      </ol>
+      <figcaption class="mt-8 border-t border-white/[0.06] pt-5 font-mono text-[12px] leading-relaxed text-fog-400">
+        <span class="text-mint">$</span> <span id="arch-log">The loop behind the agents I ship: plan, call tools, retrieve, reason, then answer with sources.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .arch-link { opacity: 0; transition: opacity 0.4s; }
+  .arch-step.on .arch-node {
+    color: var(--color-sky);
+    border-color: rgb(125 211 252 / 0.5);
+    background: rgb(125 211 252 / 0.08);
+    box-shadow: 0 0 0 6px rgb(125 211 252 / 0.06), 0 0 30px -4px rgb(125 211 252 / 0.5);
+  }
+  .arch-step.done .arch-node { color: var(--color-mint); border-color: rgb(134 239 172 / 0.35); }
+  .arch-step.on .arch-link, .arch-step.done .arch-link { opacity: 1; }
+</style>

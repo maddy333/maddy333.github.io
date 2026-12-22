@@ -1,0 +1,17 @@
+---
+import { site } from "../data/site";
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-white/[0.06] pb-24 pt-10 sm:pb-10">
+  <div class="container-x flex flex-col items-center justify-between gap-4 font-mono text-[11.5px] text-fog-400 sm:flex-row">
+    <p>© {year} {site.name} · {site.title} @ {site.company}</p>
+    <p>Built with Astro & Tailwind · <a href="https://github.com/maddy333/maddy333.github.io" target="_blank" rel="noopener noreferrer" class="text-fog-300 underline decoration-white/20 underline-offset-4 hover:text-sky">source ↗<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</footer>
+
+<button id="to-top" type="button" aria-label="Back to top"
+  class="glass fixed bottom-6 right-6 z-40 grid size-11 translate-y-4 place-items-center rounded-full text-fog-100 opacity-0 transition-all duration-500 hover:border-sky/50 hover:text-sky data-[show=true]:translate-y-0 data-[show=true]:opacity-100 pointer-events-none data-[show=true]:pointer-events-auto">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+</button>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>

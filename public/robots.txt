@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maddy333.github.io/sitemap.txt

@@ -1,0 +1,55 @@
+---
+import "../styles/global.css";
+import { site } from "../data/site";
+
+const title = `${site.name} · ${site.title} | Agentic AI & Generative AI`;
+const description = `${site.name} is a ${site.title} at ${site.company} in ${site.location}, building production-grade agentic AI, multi-agent systems, LLM platforms and the cloud infrastructure that runs them.`;
+const ogImage = new URL("/og.png", site.url).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.title,
+  worksFor: { "@type": "Organization", name: site.company },
+  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "University College Dublin" },
+  url: site.url,
+  sameAs: [site.github, site.linkedin],
+  knowsAbout: ["Agentic AI", "Generative AI", "Multi-Agent Systems", "LLM Engineering", "Machine Learning", "MLOps", "Google Cloud", "Kubernetes"],
+};
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#08090c" />
+    <link rel="canonical" href={site.url + "/"} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site.url + "/"} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: Engineering Intelligence. Building Autonomous Systems.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.remove("no-js");</script>
+  </head>
+  <body class="min-h-dvh bg-ink-900 text-fog-100">
+    <slot />
+  </body>
+</html>

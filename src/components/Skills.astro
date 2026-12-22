@@ -1,0 +1,56 @@
+---
+import Icon from "./Icon.astro";
+import { skillGroups } from "../data/site";
+import * as simpleIcons from "simple-icons";
+
+const brand = (slug?: string) => {
+  if (!slug) return "#7dd3fc";
+  const ic = (simpleIcons as unknown as Record<string, { hex: string }>)["si" + slug[0].toUpperCase() + slug.slice(1)];
+  const hex = ic?.hex ?? "7dd3fc";
+  const lum = parseInt(hex.slice(0, 2), 16) * 0.3 + parseInt(hex.slice(2, 4), 16) * 0.59 + parseInt(hex.slice(4, 6), 16) * 0.11;
+  return lum > 70 ? `#${hex}` : "#e6eaf0";
+};
+---
+<section id="skills" class="section">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+  <div class="container-x">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow reveal">Technical skills</p>
+        <h2 class="h-section reveal mt-5 max-w-3xl" style="--d:80ms">The full stack of <span class="text-grad">applied AI.</span></h2>
+      </div>
+      <p class="reveal max-w-sm text-[15px] leading-relaxed text-fog-400" style="--d:160ms">
+        From agent graphs and retrieval to the GPUs, clusters and pipelines underneath them.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-4 md:grid-cols-2">
+      {skillGroups.map((g, gi) => (
+        <article class="panel spotlight reveal p-6 sm:p-7" style={`--d:${gi * 90}ms`}>
+          <header class="flex items-center gap-3">
+            <span class="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-sky"><Icon name={g.icon} size={19} /></span>
+            <div>
+              <h3 class="font-medium tracking-tight">{g.title}</h3>
+              <p class="text-[13px] text-fog-400">{g.blurb}</p>
+            </div>
+            <span class="ml-auto font-mono text-[11px] text-fog-400">{String(g.skills.length).padStart(2, "0")}</span>
+          </header>
+          <ul class="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-2 xl:grid-cols-3">
+            {g.skills.map((s) => (
+              <li class="skill group flex items-center gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5 text-[13px] text-fog-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-[color:var(--b)]/40 hover:bg-white/[0.05] hover:text-fog-100" style={`--b:${brand(s.si)}`}>
+                <span class="text-fog-400 transition-colors duration-300 group-hover:text-[color:var(--b)]">
+                  {s.si ? <Icon si={s.si} size={16} /> : <Icon name={s.lucide} size={16} />}
+                </span>
+                <span class="leading-tight">{s.name}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skill:hover { box-shadow: 0 8px 24px -14px var(--b); border-color: color-mix(in oklab, var(--b) 45%, transparent); }
+</style>

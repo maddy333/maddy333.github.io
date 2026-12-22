@@ -1,0 +1,77 @@
+---
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#credentials", label: "Credentials" },
+  { href: "#terminal", label: "Terminal" },
+];
+---
+<div id="progress" class="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left scale-x-0 bg-gradient-to-r from-sky via-sky to-mint" aria-hidden="true"></div>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-fog-100 focus:px-4 focus:py-2 focus:text-ink-900">Skip to content</a>
+
+<header id="nav" class="fixed inset-x-0 top-0 z-50 transition-[padding] duration-500" data-state="top">
+  <div class="container-x">
+    <nav aria-label="Primary" class="nav-shell mt-3 flex h-14 items-center justify-between rounded-full px-3 pl-5 transition-all duration-500">
+      <a href="#top" class="group flex items-center gap-2.5 font-semibold tracking-tight">
+        <span aria-hidden="true" class="grid size-7 place-items-center rounded-lg border border-white/10 bg-gradient-to-br from-white/10 to-white/0 font-mono text-[11px] text-sky transition-colors group-hover:border-sky/50">MM</span>
+        <span class="max-sm:sr-only">{site.name}</span><span class="sr-only">, back to top</span>
+      </a>
+
+      <ul class="hidden items-center gap-1 lg:flex">
+        {links.map((l) => (
+          <li>
+            <a href={l.href} data-navlink class="relative rounded-full px-3.5 py-2 text-[13px] text-fog-300 transition-colors hover:text-fog-100 data-[active=true]:text-fog-100">
+              <span class="nav-pill absolute inset-0 -z-10 rounded-full bg-white/[0.06] opacity-0 transition-opacity"></span>
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex items-center gap-1.5">
+        <a href={site.github} target="_blank" rel="noopener noreferrer" class="grid size-9 place-items-center rounded-full text-fog-300 transition-colors hover:bg-white/5 hover:text-fog-100" aria-label="GitHub profile (opens in a new tab)">
+          <Icon si="github" size={17} />
+        </a>
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="grid size-9 place-items-center rounded-full text-fog-300 transition-colors hover:bg-white/5 hover:text-fog-100" aria-label="LinkedIn profile (opens in a new tab)">
+          <Icon name="linkedin" size={16} />
+        </a>
+        <a href="#contact" class="btn btn-primary magnetic ml-1 hidden !h-9 !px-4 !text-[13px] sm:inline-flex">Get in touch</a>
+        <button id="menu-btn" class="grid size-9 place-items-center rounded-full text-fog-100 hover:bg-white/5 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path class="origin-center transition-transform duration-300" d="M4 8h16" /><path class="origin-center transition-transform duration-300" d="M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="glass mt-2 hidden rounded-3xl p-2 lg:hidden" data-open="false">
+      <ul class="grid">
+        {links.map((l) => (
+          <li><a href={l.href} class="block rounded-2xl px-4 py-3 text-[15px] text-fog-200 hover:bg-white/5">{l.label}</a></li>
+        ))}
+        <li><a href="#contact" class="block rounded-2xl px-4 py-3 text-[15px] text-sky hover:bg-white/5">Get in touch →</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav-shell { border: 1px solid transparent; }
+  [data-state="scrolled"] .nav-shell {
+    background: rgb(10 12 15 / 0.62);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-color: rgb(255 255 255 / 0.08);
+    box-shadow: 0 10px 40px -20px rgb(0 0 0 / 0.9);
+  }
+  [data-active="true"] .nav-pill { opacity: 1; }
+  #mobile-menu[data-open="true"] { display: block; animation: fade-up 0.4s var(--ease-out-expo); }
+  [aria-expanded="true"] path:first-child { transform: translateY(4px) rotate(45deg); }
+  [aria-expanded="true"] path:last-child { transform: translateY(-4px) rotate(-45deg); }
+</style>

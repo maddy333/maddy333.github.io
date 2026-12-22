@@ -1,0 +1,26 @@
+---
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+---
+<section id="contact" class="section">
+  <div class="container-x">
+    <div class="panel reveal relative overflow-hidden px-6 py-16 text-center sm:px-12 sm:py-24">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+        <div class="absolute left-1/2 top-0 h-[28rem] w-[56rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(125_211_252/0.16),transparent)]"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.03)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_50%_60%_at_50%_0%,#000,transparent)]"></div>
+      </div>
+      <p class="eyebrow relative justify-center">Contact</p>
+      <h2 class="h-section relative mx-auto mt-5 max-w-3xl">Building agents that need to <span class="text-grad">work in production?</span></h2>
+      <p class="relative mx-auto mt-6 max-w-xl leading-relaxed text-fog-300">
+        I'm open to conversations with recruiters, engineering leaders and teams working on agentic AI, LLM platforms
+        and the infrastructure behind them.
+      </p>
+      <div class="relative mt-10 flex flex-wrap justify-center gap-3">
+        <a href={`mailto:${site.email}`} class="btn btn-primary magnetic"><Icon name="mail" size={16} /> {site.email}</a>
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic"><Icon name="linkedin" size={15} /> LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href={site.github} target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic"><Icon si="github" size={15} /> GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+      <p class="relative mt-8 inline-flex items-center gap-1.5 text-[13px] text-fog-400"><Icon name="map-pin" size={14} /> {site.location}</p>
+    </div>
+  </div>
+</section>
